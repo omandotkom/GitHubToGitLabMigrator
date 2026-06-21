@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub to GitLab Mirror</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1>GitHub to GitLab Mirror</h1>
+          <p>Sync all your GitHub repositories to GitLab</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-discover" class="outline">Discover Repos</button>
+          <button id="btn-sync-all">Sync All</button>
+          <button id="btn-settings" class="outline secondary">Settings</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="status-bar" class="status-bar" style="display:none;"></div>
+    <div id="toast" class="toast" style="display:none;"></div>
+
+    <section id="repos-section">
+      <table>
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th>GitLab</th>
+            <th>Branches</th>
+            <th>Last GitHub Commit</th>
+            <th>Last Sync</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="repos-table">
+          <tr>
+            <td colspan="7" style="text-align:center;">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="settings-dialog">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" class="close-dialog"></button>
+        <strong>Settings</strong>
+      </header>
+      <form id="settings-form">
+        <label>GitHub Token
+          <input type="password" id="cfg-gh-token" placeholder="ghp_..." autocomplete="off">
+        </label>
+        <label>GitHub Username
+          <input type="text" id="cfg-gh-username" placeholder="your-github-username">
+        </label>
+        <label>GitLab Token
+          <input type="password" id="cfg-gl-token" placeholder="glpat-..." autocomplete="off">
+        </label>
+        <label>GitLab URL
+          <input type="text" id="cfg-gl-url" value="https://gitlab.com">
+        </label>
+        <label>GitLab Namespace
+          <input type="text" id="cfg-gl-namespace" placeholder="your-gitlab-username">
+        </label>
+        <label>Default Visibility
+          <select id="cfg-visibility">
+            <option value="private" selected>Private</option>
+            <option value="public">Public</option>
+            <option value="internal">Internal</option>
+          </select>
+        </label>
+        <button type="submit">Save Settings</button>
+      </form>
+    </article>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
